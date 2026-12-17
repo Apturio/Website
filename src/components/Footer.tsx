@@ -52,6 +52,22 @@ function FooterLinkRow({
   );
 }
 
+// Commercial pages that Google had discovered but not crawled (Search Console, 2026-12-07) and that
+// had 0 to 5 internal links. They are rendered from code, so they ship with the deploy and do not
+// depend on the editable Navigation Global. Slugs are localized per language, hence one list each.
+const FEATURED_FOOTER_LINKS: Record<string, { path: string; labelKey: string }[]> = {
+  es: [
+    { path: '/implementacion', labelKey: 'footer.featured.implementacion' },
+    { path: '/crm-unificado', labelKey: 'footer.featured.crmUnificado' },
+    { path: '/seguimiento-automatico-clientes', labelKey: 'footer.featured.seguimiento' },
+  ],
+  en: [
+    { path: '/implementacion', labelKey: 'footer.featured.implementacion' },
+    { path: '/unified-crm', labelKey: 'footer.featured.crmUnificado' },
+    { path: '/ai-automation-agency', labelKey: 'footer.featured.agencia' },
+  ],
+}
+
 // `showAdvantage` defaults to true (every non-home page renders the advantage
 // card inside the footer). The home page sets it to false because the card is
 // rendered there as the final CtaBlock — preserving the original layout exactly
@@ -62,6 +78,7 @@ export async function Footer({ showAdvantage = true }: { showAdvantage?: boolean
   const view = await getNavigationView(language, t);
   const home = localePrefix(language);
   const comingSoonLabel = t("nav.comingSoon");
+  const featuredLinks = FEATURED_FOOTER_LINKS[language] ?? [];
 
   return (
     <footer className={`bg-card pb-8 ${showAdvantage ? "border-t border-border pt-16" : "pt-0"}`}>
@@ -107,6 +124,24 @@ export async function Footer({ showAdvantage = true }: { showAdvantage?: boolean
             </div>
           ))}
         </div>
+
+        {featuredLinks.length > 0 && (
+          <nav aria-label={t('footer.featured.heading')} className="mt-8 pt-6 border-t border-border/50">
+            <p className="text-sm font-semibold">{t('footer.featured.heading')}</p>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+              {featuredLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    href={`${home}${link.path}`}
+                    className="inline-block py-2 text-sm text-slate-400 hover:text-primary transition-colors"
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <div className="mt-12 flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-border/50 text-sm text-slate-400">
           <p>&copy; {new Date().getFullYear()} {t('footer.copyright')}. {t('footer.rights')}</p>

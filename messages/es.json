@@ -456,6 +456,13 @@
     "privacy": "Política de Privacidad",
     "terms": "Términos de Servicio",
     "sitemap": "Mapa del sitio",
+    "featured": {
+      "heading": "Más páginas",
+      "implementacion": "Implementación llave en mano",
+      "crmUnificado": "CRM unificado",
+      "seguimiento": "Seguimiento automático de clientes",
+      "agencia": "Agencia de automatización con IA"
+    },
     "rights": "Todos los derechos reservados.",
     "copyright": "Apturio Ingeniería de IA",
     "tagline": "El CRM con IA que vende, agenda y da seguimiento por ti. Configuración llave en mano para que tú no toques nada.",

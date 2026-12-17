@@ -456,6 +456,13 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "sitemap": "Sitemap",
+    "featured": {
+      "heading": "More pages",
+      "implementacion": "Turnkey implementation",
+      "crmUnificado": "Unified CRM",
+      "seguimiento": "Automatic customer follow-up",
+      "agencia": "AI automation agency"
+    },
     "rights": "All rights reserved.",
     "copyright": "Apturio AI Engineering",
     "tagline": "The AI CRM that sells, books, and follows up for you. Turnkey setup so you do not touch a thing.",
